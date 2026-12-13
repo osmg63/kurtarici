@@ -1,11 +1,8 @@
 import guides from './yol-rehberleri.json';
 
-export const guideListPath = 'yol-rehberi/';
-
-export const guideListMeta = {
-  title: 'Gaziantep Yol Rehberi | Gümüş Oto Kurtarma',
-  description: 'Gaziantep ve çevresi için güzergâh mesafeleri, yol seçenekleri, acil servis bilgileri ve çekici çağırma rehberleri.',
-};
+export const guidePath = 'yol-rehberi/';
+export const defaultGuidePath = guidePath + 'gaziantep-nizip/';
+export const guideNavLabel = 'Hizmet Bölgeleri';
 
 export function listGuides() {
   return guides;

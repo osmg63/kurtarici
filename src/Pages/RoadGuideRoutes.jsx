@@ -1,10 +1,6 @@
 import { useLoaderData } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage';
-import { renderGuideDetail, renderGuideList } from './RoadGuidePages';
-
-export function RoadGuideListPage() {
-  return renderGuideList(useLoaderData(), import.meta.env.BASE_URL);
-}
+import { renderGuideDetail } from './RoadGuidePages';
 
 export function RoadGuideDetailPage() {
   const guide = useLoaderData();

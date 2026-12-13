@@ -1,56 +1,13 @@
-import { guideListPath } from '../data/yol-rehberleri';
+import { defaultGuidePath, guideNavLabel, guidePath, listGuides } from '../data/yol-rehberleri';
+import { renderInteriorPage } from './InteriorPages';
 import './RoadGuidePages.css';
 
-function renderGuideLayout(base, content) {
-  return (
-    <div className="home-page guide-page">
-      <header className="home-header guide-header">
-        <div className="container">
-          <nav aria-label="Rehber menüsü">
-            <a className="home-brand" href={base}>Gümüş Oto Kurtarma</a>
-            <a href={base + guideListPath}>Yol Rehberi</a>
-          </nav>
-        </div>
-      </header>
-      <main className="container guide-main">{content}</main>
-      <footer className="home-footer">
-        <div className="container">Gümüş Oto Kurtarma · Gaziantep</div>
-      </footer>
-    </div>
-  );
-}
-
-export function renderGuideList(guides, base) {
-  const content = (
-    <>
-      <div className="guide-intro">
-        <h1>Gaziantep Yol Rehberi</h1>
-        <p>Gaziantep ve çevresinde yol mesafeleri, güzergâh seçenekleri ve yolda ihtiyaç duyabileceğiniz bilgiler.</p>
-      </div>
-      <div className="guide-list">
-        {guides.map(guide => (
-          <article className="guide-card" key={guide.slug}>
-            <p className="guide-distance">Yaklaşık {guide.distance.label}</p>
-            <h2><a href={base + guideListPath + guide.slug + '/'}>{guide.title}</a></h2>
-            <p>{guide.summary}</p>
-          </article>
-        ))}
-      </div>
-    </>
-  );
-  return renderGuideLayout(base, content);
-}
-
 export function renderGuideDetail(guide, base) {
-  const { title, summary, distance, roads, healthStops, assistance, sources, verifiedOn } = guide;
-  const verifiedDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' })
-    .format(new Date(verifiedOn));
+  const { title, summary, distance, roads, healthStops, assistance, sources } = guide;
   const content = (
     <article className="guide-article">
       <header className="guide-intro">
         <p className="guide-distance">Yaklaşık {distance.label}</p>
-        <h1>{title}</h1>
-        <p>{summary}</p>
       </header>
 
       <section>
@@ -99,15 +56,10 @@ export function renderGuideDetail(guide, base) {
           <a className="home-call" href="tel:+905432071130">Ara · 0543 207 11 30</a>
         </div>
       </section>
-
-      <section>
-        <h2>Kaynaklar</h2>
-        <p>Bilgiler <time dateTime={verifiedOn}>{verifiedDate}</time> tarihinde kontrol edildi.</p>
-        <ul className="guide-sources">
-          {Object.values(sources).map(source => <li key={source.url}><a href={source.url}>{source.label}</a></li>)}
-        </ul>
-      </section>
     </article>
   );
-  return renderGuideLayout(base, content);
+  return renderInteriorPage(base, title, summary, content, {
+    parent: { path: defaultGuidePath, label: guideNavLabel },
+    sidebar: { path: guidePath, items: listGuides(), currentSlug: guide.slug },
+  });
 }
