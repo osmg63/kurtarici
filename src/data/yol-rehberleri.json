@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "gaziantep-nizip",
+    "title": "Gaziantep–Nizip Yol Rehberi",
+    "metaTitle": "Gaziantep–Nizip Arası Kaç Km? Yol ve Çekici Rehberi",
+    "metaDescription": "Gaziantep–Nizip arası yaklaşık 44–45 km. D400 ve O-52 yollarını, Nizip’teki acil servisi ve çekici çağırırken paylaşılacak bilgileri öğrenin.",
+    "summary": "Gaziantep merkezi ile Nizip arasındaki yollar, Nizip tarafındaki acil servis ve çekici çağırırken bilmeniz gerekenler.",
+    "distance": {
+      "label": "44–45 km",
+      "description": "Nizip Belediyesi mesafeyi 44 km, Gaziantep Büyükşehir Belediyesi 45 km olarak veriyor. Yolculuk mesafesi başlangıç ve varış adresinize göre değişir."
+    },
+    "roads": [
+      {
+        "title": "D400 devlet yolu",
+        "description": "Gaziantep–Şanlıurfa devlet yolu, Gaziantep merkezi ile Nizip arasındaki bağlantılardan biridir.",
+        "source": "road-network"
+      },
+      {
+        "title": "O-52 otoyolu",
+        "description": "Gaziantep’in doğusundan Nizip yönüne devam eder. Nizip’e girmek için Nizip Kavşağı (K17) çıkışını kullanabilirsiniz.",
+        "source": "kgm"
+      }
+    ],
+    "healthStops": [
+      {
+        "name": "Nizip İlçe Devlet Hastanesi",
+        "location": "Dutlu Mahallesi, Nizip",
+        "description": "Hastanenin acil servisi 7/24 hizmet veriyor. Size en yakın hastane, güzergâh üzerindeki konumunuza göre değişir.",
+        "source": "hospital-address",
+        "hoursSource": "hospital-hours"
+      }
+    ],
+    "assistance": {
+      "steps": [
+        "Konumunuzu paylaşın veya yol numarası, gidiş yönü ve bilinen son kavşağı söyleyin.",
+        "Araç tipini ve yaşadığınız sorunu belirtin.",
+        "Araç taşınacaksa götürülmesini istediğiniz adresi paylaşın."
+      ],
+      "example": "O-52’de Gaziantep yönündeyim, Nizip Kavşağı’nı geçtim.",
+      "contact": "Bu hatta taşıma yapılıp yapılmadığını ve ücret bilgisini Gümüş Oto Kurtarma’ya telefonla sorabilirsiniz."
+    },
+    "sources": {
+      "nizip": { "label": "Nizip Belediyesi ulaşım bilgileri", "url": "https://www.nizip.bel.tr/icerik/ulasim" },
+      "gaziantep": { "label": "Gaziantep Büyükşehir Belediyesi Nizip sayfası", "url": "https://www.gaziantep.bel.tr/tr/ilceler/nizip" },
+      "road-network": { "label": "Gaziantep Büyükşehir Belediyesi yol ağı raporu", "url": "https://dosya.gaziantep.bel.tr/uploads/new/2026/3/a165f45c-e391-44d3-9709-e4caca30390f_original.pdf#page=9" },
+      "kgm": { "label": "KGM yol çalışmaları ve kavşak bilgileri", "url": "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama" },
+      "hospital-address": { "label": "Hastane adresi", "url": "https://nizipdh.saglik.gov.tr/TR,421432/iletisim.html" },
+      "hospital-hours": { "label": "Acil servis saatleri", "url": "https://nizipdh.saglik.gov.tr/TR-594019/muayene-saatleri.html" },
+      "emergency": { "label": "112 Acil Sağlık Hizmetleri", "url": "https://istanbulism.saglik.gov.tr/TR-56073/112-acil-saglik-hizmetleri.html" }
+    },
+    "verifiedOn": "2026-12-10"
+  }
+]

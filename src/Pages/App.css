@@ -1,47 +1,320 @@
-.service-card {
-  transition: transform 0.3s ease;
+.home-page {
+  --home-dark: #191c20;
+  --home-amber: #f5b942;
+  --home-paper: #f7f5ef;
+  --home-ink: #24262a;
+  --home-muted: #555b62;
+  --home-line: #ddd9ce;
+  background: var(--home-paper);
+  color: var(--home-ink);
+  line-height: 1.65;
 }
 
-.service-card:hover {
-  transform: translateY(-10px);
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.home-page summary:focus-visible {
+  outline: 3px solid #886000;
+  outline-offset: 4px;
 }
 
-.feature-icon {
-  font-size: 2.5rem;
-  color: #dc3545;
+.home-header,
+.home-hero,
+.home-contact,
+.home-footer {
+  color: #fff;
+  background: var(--home-dark);
 }
 
-.hero-section {
-  background-image: url('/public/Pictures/foto3.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  min-height: 100vh;
-  background-attachment: scroll;
+.home-header a:focus-visible,
+.home-header button:focus-visible,
+.home-hero a:focus-visible,
+.home-contact a:focus-visible,
+.mobile-call a:focus-visible {
+  outline-color: var(--home-amber);
+}
+
+.home-header {
+  border-bottom: 1px solid #383c41;
+}
+
+.home-header .navbar {
+  --bs-navbar-padding-y: 0.85rem;
+  --bs-navbar-color: #d9dce0;
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-toggler-border-color: #757b82;
+}
+
+.home-header .home-brand {
+  color: #fff;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.home-header .navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.home-header .nav-link {
+  padding-inline: 0.85rem;
+  font-weight: 600;
+}
+
+.home-hero {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.home-hero-grid,
+.home-detail-grid,
+.home-contact-grid {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 3.75rem);
+}
+
+.home-hero-grid,
+.home-contact-grid {
+  align-items: center;
+}
+
+.home-intro h1 {
+  max-width: 13ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 5.3vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.home-intro h1 em {
+  color: var(--home-amber);
+  font-style: normal;
+}
+
+.home-intro h1 span {
+  display: block;
+}
+
+.home-intro p {
+  max-width: 37ch;
+  margin: 0 0 1.65rem;
+  color: #d9dce0;
+  font-size: clamp(1rem, 1.5vw, 1.19rem);
+}
+
+.home-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0.7rem 1.15rem;
+  border-radius: 0.4rem;
+  background: var(--home-amber);
+  color: var(--home-dark);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.home-call:hover {
+  background: #ffce68;
+  color: var(--home-dark);
+}
+
+.home-call-number {
+  white-space: nowrap;
+}
+
+.home-hero-photo,
+.home-about-photo {
+  display: block;
   width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
 }
 
-.hero-section::before {
-  content: none;
+.home-hero-photo {
+  aspect-ratio: 16 / 10;
+  border: 1px solid #444850;
+  object-fit: cover;
+  object-position: center 65%;
 }
 
-@media (max-width: 768px) {
-  .hero-section {
-    min-height: 20vh;
-    background-size: cover;
-    background-repeat: no-repeat;
+.home-section {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
 
+.home-section h2 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+}
 
+.home-section p {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--home-muted);
+}
+
+.home-service-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-service {
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--home-line);
+  border-top: 3px solid var(--home-amber);
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.home-service h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.home-details {
+  border-block: 1px solid var(--home-line);
+  background: #efede4;
+}
+
+.home-location-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-bottom: 0.7rem;
+  color: #775200;
+}
+
+.home-help-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-inline-start: 1.35rem;
+  color: var(--home-muted);
+}
+
+.home-help-list li::marker {
+  color: #775200;
+  font-weight: 750;
+}
+
+.home-faq details {
+  border-block-end: 1px solid var(--home-line);
+}
+
+.home-faq details:first-child {
+  border-block-start: 1px solid var(--home-line);
+}
+
+.home-faq summary {
+  padding-block: 0.8rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.home-faq details p {
+  padding-block-end: 1rem;
+}
+
+.home-about {
+  align-items: center;
+}
+
+.home-about-photo {
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.home-contact p {
+  color: #d9dce0;
+}
+
+.home-contact address {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  font-style: normal;
+}
+
+.home-contact a {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.home-contact .home-contact-phone {
+  color: var(--home-amber);
+  font-size: clamp(1.55rem, 3.5vw, 2.6rem);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.home-contact-phone:hover {
+  text-decoration: underline;
+}
+
+.home-footer {
+  padding-block: 1rem;
+  border-top: 1px solid #383c41;
+  color: #d9dce0;
+  font-size: 0.875rem;
+}
+
+.mobile-call {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .home-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-detail-grid,
+  .home-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-  .hero-section {
-    min-height: 40vh;    
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: scroll; /* iPad gibi cihazlarda fixed sorun çıkarabilir */
+@media (min-width: 992px) {
+  .home-hero-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   }
 }
 
+@media (max-width: 991.98px) {
+  .home-page {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    background: var(--home-dark);
+  }
+
+  .home-page main {
+    background: var(--home-paper);
+  }
+
+  .home-header .navbar-collapse {
+    padding-top: 0.55rem;
+  }
+
+  .home-header .nav-link {
+    padding-block: 0.65rem;
+  }
+
+  .mobile-call {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    display: block;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #383c41;
+    background: var(--home-dark);
+  }
+
+  .mobile-call .home-call {
+    display: flex;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+}
