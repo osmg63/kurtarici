@@ -12,6 +12,12 @@ if (!canonical || !stylesheets.length) {
   throw new Error('Üretim HTML’sinde kanonik adres veya stil dosyası bulunamadı.');
 }
 
+async function writePage(path, html) {
+  const folder = new URL(path, dist);
+  await mkdir(folder, { recursive: true });
+  await writeFile(new URL('index.html', folder), '<!doctype html>\n' + renderToStaticMarkup(html) + '\n');
+}
+
 const vite = await createServer({
   mode: 'production',
   appType: 'custom',
@@ -20,8 +26,10 @@ const vite = await createServer({
 });
 
 try {
-  const { guideListMeta, guideListPath, listGuides } = await vite.ssrLoadModule('/src/data/yol-rehberleri.js');
-  const { renderGuideList, renderGuideDetail } = await vite.ssrLoadModule('/src/Pages/RoadGuidePages.jsx');
+  const { guidePath, listGuides } = await vite.ssrLoadModule('/src/data/yol-rehberleri.js');
+  const { renderGuideDetail } = await vite.ssrLoadModule('/src/Pages/RoadGuidePages.jsx');
+  const { legacyPaths, sitePages } = await vite.ssrLoadModule('/src/data/site-pages.js');
+  const { renderSitePage } = await vite.ssrLoadModule('/src/Pages/InteriorPages.jsx');
   const guides = listGuides();
   const slugs = new Set();
   for (const { slug } of guides) {
@@ -32,14 +40,25 @@ try {
   }
 
   const pages = [
-    { path: guideListPath, ...guideListMeta, content: renderGuideList(guides, vite.config.base) },
     ...guides.map(guide => ({
-      path: `${guideListPath}${guide.slug}/`,
+      path: guidePath + guide.slug + '/',
       title: guide.metaTitle,
       description: guide.metaDescription,
       content: renderGuideDetail(guide, vite.config.base),
     })),
+    ...sitePages.map(page => ({
+      path: page.path,
+      title: page.metaTitle,
+      description: page.metaDescription ?? page.description,
+      content: renderSitePage(page, vite.config.base),
+    })),
   ];
+
+  for (const [, target] of legacyPaths) {
+    if (!pages.some(page => page.path === target)) {
+      throw new Error(`Yönlendirme hedefi bulunamadı: ${target}`);
+    }
+  }
 
   for (const page of pages) {
     const html = h('html', { lang: 'tr' },
@@ -53,17 +72,28 @@ try {
       ),
       h('body', null, page.content),
     );
-    const folder = new URL(page.path, dist);
-    await mkdir(folder, { recursive: true });
-    await writeFile(new URL('index.html', folder), '<!doctype html>\n' + renderToStaticMarkup(html) + '\n');
+    await writePage(page.path, html);
   }
 
-  const sitemapPath = new URL('sitemap.xml', dist);
-  const sitemap = await readFile(sitemapPath, 'utf8');
-  if (!sitemap.includes('</urlset>')) throw new Error('Üretim sitemap dosyası geçersiz.');
-  const entries = pages.map(({ path }) => `  <url>\n    <loc>${new URL(path, canonical).href}</loc>\n  </url>\n`);
-  await writeFile(sitemapPath, sitemap.replace('</urlset>', entries.join('') + '</urlset>'));
-  console.log(`Yol rehberi: ${pages.length} statik sayfa üretildi.`);
+  for (const [path, target] of legacyPaths) {
+    const href = vite.config.base + target;
+    await writePage(path, h('html', { lang: 'tr' },
+      h('head', null,
+        h('meta', { charSet: 'UTF-8' }),
+        h('title', null, 'Sayfa taşındı | Gümüş Oto Kurtarma'),
+        h('meta', { httpEquiv: 'refresh', content: '0;url=' + href }),
+        h('link', { rel: 'canonical', href: new URL(target, canonical).href }),
+      ),
+      h('body', null, h('a', { href }, 'Sayfanın yeni adresini aç')),
+    ));
+  }
+
+  const canonicalUrls = [canonical, ...pages.map(({ path }) => new URL(path, canonical).href)];
+  const sitemap = h('urlset', { xmlns: 'http://www.sitemaps.org/schemas/sitemap/0.9' },
+    canonicalUrls.map(url => h('url', { key: url }, h('loc', null, url))),
+  );
+  await writeFile(new URL('sitemap.xml', dist), '<?xml version="1.0" encoding="UTF-8"?>\n' + renderToStaticMarkup(sitemap) + '\n');
+  console.log(`Site: ${pages.length} statik alt sayfa ve ${legacyPaths.length} yönlendirme üretildi.`);
 } finally {
   await vite.close();
 }
